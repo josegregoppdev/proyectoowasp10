@@ -1,5 +1,10 @@
-com/pruebasowasp/service/UserService.class
 com/pruebasowasp/controller/UserController.class
+com/pruebasowasp/config/SecurityConfig.class
+com/pruebasowasp/service/UserPrincipal.class
+com/pruebasowasp/service/CustomUserDetailsService.class
+com/pruebasowasp/service/UserService.class
+com/pruebasowasp/config/DataInitializer.class
 com/pruebasowasp/entity/User.class
 com/pruebasowasp/repository/UserRepository.class
 com/pruebasowasp/PruebasOwaspApplication.class
+com/pruebasowasp/controller/LoginController.class

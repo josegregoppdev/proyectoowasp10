@@ -83,13 +83,7 @@ public class UserController {
             return "redirect:/users";
         }
 
-        User dbUser = existente.get();
-        dbUser.setNombre(user.getNombre());
-        dbUser.setUsername(user.getUsername());
-        dbUser.setEmail(user.getEmail());
-        dbUser.setActivo(user.getActivo());
-
-        userService.guardar(dbUser);
+        userService.actualizar(existente.get(), user);
         redirect.addFlashAttribute("success", "Usuario actualizado correctamente");
         return "redirect:/users";
     }
@@ -105,5 +99,4 @@ public class UserController {
         redirect.addFlashAttribute("success", "Usuario eliminado correctamente");
         return "redirect:/users";
     }
-
 }
