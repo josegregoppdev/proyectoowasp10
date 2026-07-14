@@ -1,0 +1,70 @@
+TRABAJO REALIZADO — 12/07/2026
+===============================
+
+Sistema: Pruebas OWASP
+Descripción: Sistema para aprender OWASP en desarrollo de aplicaciones
+Stack: Java 21, Spring Boot 3.4.4, Maven, MySQL 8, Thymeleaf
+
+---
+
+## Lo realizado hoy:
+
+### 1. Proyecto base Spring Boot
+- Creada estructura de proyecto con Maven (pom.xml)
+- PruebasOwaspApplication.java (entry point)
+- application.properties
+- PruebasOwaspApplicationTests.java
+
+### 2. Gestión de Usuarios CRUD completa
+- Entity: User.java (id, nombre, username, email, activo, createdAt)
+- Repository: UserRepository.java (JpaRepository)
+- Service: UserService.java (lógica CRUD)
+- Controller: UserController.java (MVC con rutas /users)
+- Templates Thymeleaf Bootstrap 5
+  - list.html (tabla de usuarios con acciones)
+  - form.html (formulario crear/editar con validación)
+
+### 3. Correcciones
+- Reparado error de compilación incremental (requiere mvn clean)
+- Corregido error en Thymeleaf: faltaba comilla doble en th:text del botón submit
+
+### 4. Dependencias agregadas al pom.xml
+- spring-boot-starter-data-jpa (JPA + Hibernate)
+- spring-boot-starter-thymeleaf (Thymeleaf)
+- mysql-connector-j (MySQL 8)
+
+### 5. Base de datos
+- Nombre: owasptop10a1
+- JPA ddl-auto=update (tablas automáticas)
+- Spring Data JPA queries parametrizadas (seguras contra inyección SQL)
+
+---
+
+## Estructura final del proyecto:
+
+src/main/java/com/pruebasowasp/
+  PruebasOwaspApplication.java
+  entity/User.java
+  repository/UserRepository.java
+  service/UserService.java
+  controller/UserController.java
+src/main/resources/
+  application.properties
+  templates/user/list.html
+  templates/user/form.html
+src/test/java/com/pruebasowasp/
+  PruebasOwaspApplicationTests.java
+AGENTS.md
+pom.xml
+Readme.md
+
+---
+
+## Endpoints disponibles:
+
+GET  /users           → listado de usuarios
+GET  /users/nuevo     → formulario crear
+POST /users/guardar   → guardar nuevo
+GET  /users/editar/{id} → formulario editar
+POST /users/actualizar/{id} → actualizar
+GET  /users/eliminar/{id} → eliminar

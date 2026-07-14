@@ -1,1 +1,5 @@
 /home/josepino/Escritorio/proyectos/pruebasOwasp/src/main/java/com/pruebasowasp/PruebasOwaspApplication.java
+/home/josepino/Escritorio/proyectos/pruebasOwasp/src/main/java/com/pruebasowasp/controller/UserController.java
+/home/josepino/Escritorio/proyectos/pruebasOwasp/src/main/java/com/pruebasowasp/entity/User.java
+/home/josepino/Escritorio/proyectos/pruebasOwasp/src/main/java/com/pruebasowasp/repository/UserRepository.java
+/home/josepino/Escritorio/proyectos/pruebasOwasp/src/main/java/com/pruebasowasp/service/UserService.java

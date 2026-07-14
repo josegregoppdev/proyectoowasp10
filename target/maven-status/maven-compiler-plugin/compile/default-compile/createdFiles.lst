@@ -1,1 +1,5 @@
+com/pruebasowasp/service/UserService.class
+com/pruebasowasp/controller/UserController.class
+com/pruebasowasp/entity/User.class
+com/pruebasowasp/repository/UserRepository.class
 com/pruebasowasp/PruebasOwaspApplication.class
