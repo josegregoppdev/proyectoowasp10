@@ -5,13 +5,15 @@
 - Spring Boot 3.4.4
 - Maven
 - Spring Web, Spring Validation, Spring Data JPA, Thymeleaf, Spring Security
-- Lombok
+- Lombok, DevTools (solo desarrollo)
 - MySQL 8
 
 ## Comandos
-- `mvn spring-boot:run` — iniciar app
+- `mvn spring-boot:run` — iniciar app (perfil dev por defecto)
+- `mvn spring-boot:run -Dspring-boot.run.profiles=prod` — iniciar con perfil producción
 - `mvn test` — ejecutar tests
 - `mvn clean compile` — compilar
+- `mvn package` — empaquetar (DevTools se excluye automáticamente)
 
 ## Estructura
 ```
@@ -30,8 +32,8 @@ src/main/java/com/pruebasowasp/
     UserController.java          ← controlador MVC usuarios
     LoginController.java         ← controlador login
 src/main/resources/
-  application.properties         ← configuración (DB, JPA, cookies)
-  application-dev.properties     ← perfil desarrollo (Secure=false)
+  application.properties         ← configuración base (DB, JPA, cookies)
+  application-dev.properties     ← perfil desarrollo (DevTools, Secure=false)
   application-prod.properties    ← perfil producción (Secure=true)
   templates/
     login.html                   ← página de login personalizada
@@ -65,9 +67,12 @@ Se crean automáticamente al iniciar si la tabla está vacía.
 - CustomUserDetailsService implementa `UserDetailsService` para autenticación contra BD
 - Contraseña se hashea al crear usuario y al actualizar si se proporciona una nueva
 - **Cookies de sesión**: HttpOnly=true, SameSite=Strict, Secure=true (producción) / false (desarrollo)
+- **Session timeout**: 120 segundos (2 minutos) de inactividad
+- **Redirección por sesión expirada**: `/login?expired` con mensaje informativo
 - **Protección contra Session Fixation**: `sessionFixation().migrateSession()`
 - **Máximo 1 sesión por usuario**: si inicia sesión en otro lado, la anterior se invalida
 - **Logout**: invalida sesión y elimina cookie `JSESSIONID`
+- **Perfiles**: `dev` activo por defecto (via `spring.profiles.active=dev`)
 
 ## Convenciones
 - Paquete base: `com.pruebasowasp`

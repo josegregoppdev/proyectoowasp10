@@ -1,0 +1,68 @@
+TRABAJO REALIZADO — 14/07/2026
+===============================
+
+Sistema: Pruebas OWASP
+Descripción: Sistema para aprender OWASP en desarrollo de aplicaciones
+Stack: Java 21, Spring Boot 3.4.4, Maven, MySQL 8, Thymeleaf
+
+---
+
+## Lo realizado hoy:
+
+### 1. Seguridad de cookies de sesión (OWASP A2)
+- Configurada cookie con HttpOnly=true (protección contra XSS)
+- Configurada cookie con SameSite=Strict (protección contra CSRF)
+- Configurada cookie Secure=false en desarrollo, Secure=true en producción
+- Timeout de sesión: 2 minutos de inactividad con redirect a `/login?expired`
+
+### 2. Session Management en SecurityConfig
+- Session Fixation: migración de ID de sesión al hacer login
+- Máximo 1 sesión por usuario (invalida sesión anterior al iniciar en otro lado)
+- invalidSessionUrl: redirección a `/login?expired` cuando la sesión expira
+- Logout: invalida sesión y elimina cookie JSESSIONID
+- HttpSessionEventPublisher bean para gestión de sesiones
+
+### 3. Perfiles de Spring Boot
+- `spring.profiles.active=dev` como perfil por defecto
+- application.properties: configuración base
+- application-dev.properties: DevTools lvereload desactivado, Secure=false
+- application-prod.properties: Secure=true, MySQL con SSL
+
+### 4. DevTools
+- Agregado DevTools en pom.xml (scope=runtime, optional=true)
+- No se incluye en empaquetado para producción
+- Livereload desactivado (provocaba que la sesión nunca expirara)
+
+### 5. Correcciones
+- Identificado que DevTools livereload mantenía la sesión viva indefinidamente
+- Timeout de 2 minutos ahora funciona correctamente
+
+---
+
+## Archivos creados/modificados hoy:
+
+**Modificados:**
+- src/main/resources/application.properties
+- src/main/resources/application-dev.properties
+- src/main/java/com/pruebasowasp/config/SecurityConfig.java
+- AGENTS.md
+
+**Creados:**
+- src/main/resources/application-prod.properties
+- resumen-trabajo-14-07-2026.txt
+
+---
+
+## Estado actual del proyecto:
+
+### Seguridad de sesión:
+- BCrypt para contraseñas
+- Login personalizado en /login
+- Roles: admin y userComun
+- HttpOnly + SameSite=Strict en cookies
+- Timeout de 2 minutos
+- 1 sesión máxima por usuario
+
+### Perfiles:
+- dev: activo por defecto, DevTools, Secure=false
+- prod: Secure=true, sin DevTools
